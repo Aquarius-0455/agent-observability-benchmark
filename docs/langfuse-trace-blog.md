@@ -538,10 +538,13 @@ PinguAI 当前仍是固定 `default_user` 的单用户模式，因此还不能�
 
 ## 如何复现
 
-安装依赖并完成类型检查：
+先准备 PinguAI 和测试仓库：
 
 ```powershell
-cd C:\Users\limin.cao\Desktop\PinguAI\PinguAI
+git clone https://github.com/Aquarius-0455/PinguAI.git
+git clone https://github.com/Aquarius-0455/agent-observability-benchmark.git
+
+cd PinguAI
 npm --prefix server install
 npm --prefix server run typecheck
 npm --prefix server run build
@@ -559,28 +562,39 @@ TRACING_ENVIRONMENT=development
 TRACING_RELEASE=pinguai-trace-test
 ```
 
-单条合成 Trace：
+在另一个终端准备测试仓库：
 
 ```powershell
-npm --prefix server run trace:smoke
+cd agent-observability-benchmark
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
 ```
 
-异常 Span：
+先运行不需要 Key 的本地 OTLP Mock 验收：
 
 ```powershell
-npm --prefix server run trace:error-smoke
+python scripts\run_mock_acceptance.py `
+  --pinguai-root <PinguAI项目目录>
 ```
 
-启动后端：
+运行单元测试：
+
+```powershell
+python -m pytest -m "not live"
+```
+
+如果已经配置 Langfuse Cloud 和 PinguAI 数据库/模型，启动 PinguAI：
 
 ```powershell
 npm --prefix server run start
 ```
 
-另一个终端运行完整验收：
+然后执行 Live Trace 测试：
 
 ```powershell
-node server/scripts/trace-acceptance.mjs
+$env:PINGUAI_BASE_URL="http://127.0.0.1:3001"
+python -m pytest -m live
 ```
 
 测试结束应停止后端，并确认端口没有残留：

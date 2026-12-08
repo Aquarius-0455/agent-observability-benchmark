@@ -53,7 +53,7 @@ pip install -r requirements-dev.txt
 
 ```powershell
 python scripts\run_mock_acceptance.py `
-  --pinguai-root C:\Users\limin.cao\Desktop\PinguAI\PinguAI
+  --pinguai-root <PinguAI项目目录>
 ```
 
 输出：
