@@ -53,8 +53,13 @@ TRACING_RELEASE=pinguai-trace-test
 
 ## 当前版本
 
-PinguAI 仓库完成 OpenTelemetry 改造并提交后，在本文件记录实际 commit
-SHA。测试报告应同时记录：
+PinguAI OpenTelemetry/Langfuse 接入提交：
+
+```text
+e7d0b7bb5fd08ca069d5e0aeb3b5d917f7995f5b
+```
+
+测试报告应同时记录：
 
 ```text
 PinguAI commit
