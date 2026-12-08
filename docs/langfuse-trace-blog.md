@@ -211,7 +211,7 @@ PinguAI Chat Turn                         AGENT
 这说明 Agent 不是“一次模型请求”，而是“模型决定调用工具，读取结果，
 再继续生成”的循环。
 
-![PinguAI Agent、模型和 Tool Call 的 Langfuse Trace](images/langfuse-chat-tool.png)
+![PinguAI Agent、模型和 Tool Call 的 Langfuse Trace](https://raw.githubusercontent.com/Aquarius-0455/agent-observability-benchmark/main/docs/images/langfuse-chat-tool.png)
 
 > 使用合成数据验证 Agent → Generation → Tool 的父子关系；输入中的测试
 > Key 已被脱敏为 `***`。
@@ -258,7 +258,7 @@ userId
 Langfuse Trace
 ```
 
-![PinguAI Worker Agent、模型调用和 Tool Call 的 Langfuse Trace](images/langfuse-worker-success.png)
+![PinguAI Worker Agent、模型调用和 Tool Call 的 Langfuse Trace](https://raw.githubusercontent.com/Aquarius-0455/agent-observability-benchmark/main/docs/images/langfuse-worker-success.png)
 
 > Worker Trace 展示三次模型调用阶段、`workspace_files`、`job_report`
 > 以及最终的 `COMPLETED / DONE` 状态。
@@ -437,7 +437,7 @@ statusMessage = Worker execution cancelled
 第一次测试时 Worker 取消曾被标成 ERROR，因为底层流会以 Abort 异常结束。
 如果不对取消原因做判断，所有用户取消都会被误报成系统故障。
 
-![Langfuse 中被用户取消的 PinguAI Chat Trace](images/langfuse-cancelled.png)
+![Langfuse 中被用户取消的 PinguAI Chat Trace](https://raw.githubusercontent.com/Aquarius-0455/agent-observability-benchmark/main/docs/images/langfuse-cancelled.png)
 
 > 这张 Trace 只有根 Agent Span，是因为请求在模型产生子 Span 之前就被
 > 取消；`WARNING` 和 `outcome=aborted` 表明这是正常取消，不是系统故障。
@@ -460,7 +460,7 @@ Tool statusMessage:  SYNTHETIC_TOOL_ERROR
 
 这说明错误不会只停留在普通日志里，而是能定位到具体 Observation。
 
-![Langfuse 中 Agent 与 Tool 均为 ERROR 的异常 Trace](images/langfuse-error.png)
+![Langfuse 中 Agent 与 Tool 均为 ERROR 的异常 Trace](https://raw.githubusercontent.com/Aquarius-0455/agent-observability-benchmark/main/docs/images/langfuse-error.png)
 
 > 根 Agent 和子 Tool 都标记为 ERROR，并记录具体的合成错误信息。
 
