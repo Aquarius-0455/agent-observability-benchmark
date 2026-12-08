@@ -1,0 +1,19 @@
+{
+  "root_span_count": 1,
+  "required_trace_attributes": [
+    "user.id",
+    "session.id"
+  ],
+  "forbidden_plaintext": [
+    "TRACE_MASK_TEST_VALUE",
+    "LANGFUSE_SECRET_KEY",
+    "Authorization",
+    "postgresql://"
+  ],
+  "allowed_statuses": [
+    "DEFAULT",
+    "WARNING",
+    "ERROR"
+  ]
+}
+

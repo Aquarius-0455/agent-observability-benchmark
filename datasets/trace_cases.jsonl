@@ -1,0 +1,10 @@
+{"id":"trace-chat-success","scenario":"chat","expected_root":"PinguAI Chat Turn","required_types":["AGENT","SPAN","GENERATION"],"expected_level":"DEFAULT"}
+{"id":"trace-chat-tool","scenario":"chat","expected_root":"PinguAI Chat Turn","required_types":["AGENT","SPAN","GENERATION","TOOL"],"required_tool":"workspace_files","expected_level":"DEFAULT"}
+{"id":"trace-multi-turn-a","scenario":"multi_turn","expected_root":"PinguAI Chat Turn","required_types":["AGENT","SPAN","GENERATION"],"expected_level":"DEFAULT"}
+{"id":"trace-multi-turn-b","scenario":"multi_turn","expected_root":"PinguAI Chat Turn","required_types":["AGENT","SPAN","GENERATION"],"expected_level":"DEFAULT"}
+{"id":"trace-concurrent","scenario":"concurrency","expected_root":"PinguAI Chat Turn","required_types":["AGENT","SPAN","GENERATION"],"expected_level":"DEFAULT"}
+{"id":"trace-chat-cancel","scenario":"cancel","expected_root":"PinguAI Chat Turn","required_types":["AGENT"],"expected_level":"WARNING"}
+{"id":"trace-worker-success","scenario":"worker","expected_root":"PinguAI Worker Run","required_types":["AGENT","SPAN","GENERATION","TOOL"],"required_tool":"job_report","expected_level":"DEFAULT"}
+{"id":"trace-worker-cancel","scenario":"worker_cancel","expected_root":"PinguAI Worker Run","required_types":["AGENT"],"expected_level":"WARNING"}
+{"id":"trace-agent-error","scenario":"error","expected_root":"PinguAI Error Smoke","required_types":["AGENT","TOOL"],"expected_level":"ERROR"}
+

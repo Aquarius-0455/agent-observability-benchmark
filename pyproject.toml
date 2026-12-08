@@ -1,0 +1,14 @@
+[project]
+name = "agent-observability-benchmark"
+version = "0.1.0"
+description = "Black-box tests for AI Agent traces on Langfuse and OpenTelemetry"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "mock: local tests that do not call Langfuse Cloud",
+  "live: tests that call a running Agent and Langfuse Cloud",
+]
+addopts = "-ra"
+
