@@ -6,6 +6,15 @@
 > OpenTelemetry 和 Langfuse，验证 Chat、模型调用、Tool Call、Worker、
 > 取消和异常能否形成一条可查询、可断言、可脱敏的 Trace。
 
+## 项目地址
+
+- 被测 Agent 系统：<https://github.com/Aquarius-0455/PinguAI>
+- Trace 测试与复现工程：<https://github.com/Aquarius-0455/agent-observability-benchmark>
+
+本文使用的测试脚本、场景数据、脱敏截图和报告生成方式均已整理到
+`agent-observability-benchmark`。读者不需要访问本文作者自己的 Langfuse
+项目，按仓库说明即可复现同类 Trace 验收。
+
 ## 为什么最终回答不够
 
 普通聊天和 Agent 都可能返回同一句话：
